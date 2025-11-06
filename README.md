@@ -1,16 +1,156 @@
-# hole_anim
+# 🌀 Black Hole Card Animation – Flutter
 
-A new Flutter project.
+A visually engaging Flutter animation where a card smoothly falls into a dynamic black hole. Includes custom clipping, rotation, elevation, and offset-based animations. Perfect for creative UI effects, loading screens, onboarding experiences, and playful interactions.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 🎥 Demo Video
 
-A few resources to get you started if this is your first Flutter project:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+https://github.com/user-attachments/assets/96da4e64-790d-4f5b-8f17-97f80877fff2
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+
+---
+
+## 🚀 Features
+
+* Expanding and collapsing black-hole animation
+* Smooth card falling motion
+* Rotational animation with ease-in-back curve
+* Elevation increases for 3D effect
+* Custom `Clipper` for arc-shaped clipping
+* Two-way animation (forward & reverse)
+* Beautiful gradient name card
+* Fully customizable structure
+
+---
+
+## 📦 Installation
+
+Add your asset in `pubspec.yaml`:
+
+```yaml
+flutter:
+  assets:
+    - images/hole.png
+```
+
+Place your `hole.png` inside:
+
+```
+assets/images/hole.png
+```
+
+---
+
+## 📂 File Structure
+
+```
+lib/
+ └── card_hidden_animation_page.dart
+assets/
+ └── images/hole.png
+```
+
+---
+
+## 🧱 Code Breakdown
+
+### ✅ Card Size
+
+Controls the square dimension of the card.
+
+```dart
+final cardSize = 150.0;
+```
+
+### ✅ Black Hole Size Animation
+
+Controls hole growth using a `Tween` + `AnimationController`.
+
+```dart
+Tween<double>(begin: 0, end: 1.5 * cardSize);
+```
+
+### ✅ Card Motion Animation
+
+The card moves down, rotates, and increases elevation.
+
+```dart
+Tween<double>(begin: 0, end: 2 * cardSize);
+```
+
+### ✅ Custom Arc Clipping
+
+Shape for the expandable black hole.
+
+```dart
+class BlackHoleClipper extends CustomClipper<Path>
+```
+
+### ✅ Buttons
+
+| Button  | Action                   |
+| ------- | ------------------------ |
+| ➖ Minus | Plays the fall animation |
+| ➕ Plus  | Reverses the animation   |
+
+---
+
+## 🎨 Custom Name Card
+
+```dart
+NameCard(size: cardSize, elevation: cardElevation)
+```
+
+Supports:
+
+* Gradient colors
+* Rounded corners
+* Dynamic shadows
+
+---
+
+## 🧪 Usage
+
+Push the screen like:
+
+```dart
+Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (_) => const CardHiddenAnimationPage(),
+  ),
+);
+```
+
+---
+
+## 🛠 Customization
+
+Easily modify:
+
+* Animation durations
+* Rotation amount
+* Fall distance
+* Card colors
+* Text inside the card
+* Hole graphic
+* Curves & easing animations
+
+---
+
+## 📘 Full Code
+
+Full implementation is included directly in `card_hidden_animation_page.dart`.
+
+---
+
+## ❤️ License
+
+You can freely use this in personal and commercial apps.
+
+Credit is appreciated but not required.
+
+---
+
